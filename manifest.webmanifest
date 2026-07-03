@@ -1,0 +1,25 @@
+{
+  "name": "¿Quién no me sigue?",
+  "short_name": "NoMeSigue",
+  "description": "Descubre quién no te sigue de vuelta en Instagram usando tu exportación oficial de datos. Sin contraseñas y sin riesgo de baneo.",
+  "lang": "es",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "background_color": "#FAF6F8",
+  "theme_color": "#C92A63",
+  "icons": [
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}

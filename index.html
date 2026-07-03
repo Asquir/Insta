@@ -1,0 +1,603 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#C92A63">
+<meta name="description" content="Descubre quién no te sigue de vuelta en Instagram usando tu exportación oficial de datos. Todo se procesa en tu móvil: sin contraseñas, sin riesgo de baneo.">
+<title>¿Quién no me sigue?</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon.svg">
+<style>
+:root{
+  --bg:#FAF6F8; --card:#FFFFFF; --ink:#241A20; --mut:#85707C; --line:#EFE2E9;
+  --accent:#C92A63; --accent-ink:#FFFFFF; --accent-soft:#FBE9F0;
+  --ok:#1F8A53; --ok-soft:#E4F4EA; --warn:#9A6208; --warn-soft:#FBF1DD;
+  --shadow:0 1px 2px rgba(60,20,40,.06),0 6px 20px -8px rgba(60,20,40,.10);
+  --r:16px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#171018; --card:#211823; --ink:#F5ECF2; --mut:#A48D9B; --line:#37293A;
+    --accent:#F0568F; --accent-ink:#2A0716; --accent-soft:#3A1C2C;
+    --ok:#54C58C; --ok-soft:#1B3227; --warn:#E5A94E; --warn-soft:#382C17;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px -10px rgba(0,0,0,.5);
+  }
+}
+:root[data-theme="light"]{
+  --bg:#FAF6F8; --card:#FFFFFF; --ink:#241A20; --mut:#85707C; --line:#EFE2E9;
+  --accent:#C92A63; --accent-ink:#FFFFFF; --accent-soft:#FBE9F0;
+  --ok:#1F8A53; --ok-soft:#E4F4EA; --warn:#9A6208; --warn-soft:#FBF1DD;
+  --shadow:0 1px 2px rgba(60,20,40,.06),0 6px 20px -8px rgba(60,20,40,.10);
+}
+:root[data-theme="dark"]{
+  --bg:#171018; --card:#211823; --ink:#F5ECF2; --mut:#A48D9B; --line:#37293A;
+  --accent:#F0568F; --accent-ink:#2A0716; --accent-soft:#3A1C2C;
+  --ok:#54C58C; --ok-soft:#1B3227; --warn:#E5A94E; --warn-soft:#382C17;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px -10px rgba(0,0,0,.5);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  background:var(--bg);color:var(--ink);
+  font-family:ui-rounded,-apple-system,"SF Pro Rounded",system-ui,"Segoe UI",Roboto,sans-serif;
+  font-size:16px;line-height:1.5;min-height:100dvh;
+  padding-bottom:env(safe-area-inset-bottom);
+}
+.wrap{max-width:560px;margin:0 auto;padding:0 16px 48px}
+button{font:inherit;cursor:pointer;border:none;background:none;color:inherit}
+a{color:var(--accent);text-decoration:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+
+/* ---------- cabecera ---------- */
+header.top{
+  display:flex;align-items:center;gap:10px;
+  padding:calc(14px + env(safe-area-inset-top)) 0 10px;
+}
+.logo{width:34px;height:34px;flex:none;border-radius:10px;background:var(--accent);
+  display:grid;place-items:center;color:var(--accent-ink);font-weight:800;font-size:17px}
+header.top h1{font-size:19px;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
+header.top .spacer{flex:1}
+.icon-btn{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;
+  color:var(--mut);background:var(--card);border:1px solid var(--line)}
+.icon-btn:active{transform:scale(.94)}
+
+/* ---------- onboarding ---------- */
+.hero{padding:26px 0 8px}
+.hero h2{font-size:30px;font-weight:800;letter-spacing:-.03em;line-height:1.15;text-wrap:balance}
+.hero p{color:var(--mut);margin-top:10px;max-width:46ch}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;
+  letter-spacing:.06em;text-transform:uppercase;color:var(--ok);
+  background:var(--ok-soft);border-radius:999px;padding:5px 12px;margin-bottom:14px}
+.steps{display:flex;flex-direction:column;gap:10px;margin:22px 0}
+.step{display:flex;gap:14px;background:var(--card);border:1px solid var(--line);
+  border-radius:var(--r);padding:16px;box-shadow:var(--shadow)}
+.step .n{flex:none;width:30px;height:30px;border-radius:999px;background:var(--accent-soft);
+  color:var(--accent);font-weight:800;display:grid;place-items:center;font-size:14px}
+.step h3{font-size:15px;font-weight:700}
+.step p{font-size:14px;color:var(--mut);margin-top:2px}
+.step p b{color:var(--ink);font-weight:600}
+.cta{display:flex;width:100%;align-items:center;justify-content:center;gap:10px;
+  background:var(--accent);color:var(--accent-ink);font-weight:800;font-size:17px;
+  border-radius:var(--r);padding:17px;box-shadow:var(--shadow)}
+.cta:active{transform:scale(.98)}
+.cta.secondary{background:var(--card);color:var(--ink);border:1px solid var(--line);
+  font-weight:600;font-size:15px;padding:13px;margin-top:10px}
+.privacy{display:flex;gap:10px;align-items:flex-start;margin-top:18px;
+  font-size:13px;color:var(--mut)}
+.privacy svg{flex:none;margin-top:2px;color:var(--ok)}
+.drop-hint{border:2px dashed var(--line);border-radius:var(--r);padding:14px;
+  text-align:center;font-size:13px;color:var(--mut);margin-top:14px}
+body.dragging .drop-hint{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+.err{background:var(--warn-soft);color:var(--warn);border-radius:12px;padding:12px 14px;
+  font-size:14px;margin-top:14px;display:none}
+.err.show{display:block}
+
+/* ---------- resultados ---------- */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:6px 0 14px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--r);
+  padding:12px 8px;text-align:center;box-shadow:var(--shadow)}
+.stat .v{font-size:22px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.stat .l{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--mut);margin-top:2px}
+.stat.hot .v{color:var(--accent)}
+
+.tabs{display:flex;gap:6px;background:var(--card);border:1px solid var(--line);
+  border-radius:999px;padding:4px;margin-bottom:12px;box-shadow:var(--shadow)}
+.tabs button{flex:1;border-radius:999px;padding:9px 4px;font-size:13.5px;font-weight:700;
+  color:var(--mut);white-space:nowrap}
+.tabs button[aria-selected="true"]{background:var(--accent);color:var(--accent-ink)}
+.tabs button .c{font-variant-numeric:tabular-nums;opacity:.75;font-weight:600}
+
+.toolbar{display:flex;gap:8px;margin-bottom:12px}
+.search{flex:1;display:flex;align-items:center;gap:8px;background:var(--card);
+  border:1px solid var(--line);border-radius:12px;padding:0 12px}
+.search svg{color:var(--mut);flex:none}
+.search input{border:none;background:none;color:var(--ink);font:inherit;font-size:15px;
+  width:100%;padding:11px 0;outline:none}
+.search input::placeholder{color:var(--mut)}
+select.sort{background:var(--card);border:1px solid var(--line);border-radius:12px;
+  color:var(--mut);font:inherit;font-size:13px;font-weight:600;padding:0 10px;max-width:130px}
+
+.tip{display:flex;gap:10px;background:var(--warn-soft);color:var(--warn);
+  border-radius:12px;padding:12px 14px;font-size:13.5px;margin-bottom:14px;line-height:1.45}
+.tip svg{flex:none;margin-top:2px}
+.tip b{font-weight:700}
+
+ul.list{list-style:none;display:flex;flex-direction:column;gap:8px}
+li.row{display:flex;align-items:center;gap:12px;background:var(--card);
+  border:1px solid var(--line);border-radius:var(--r);padding:10px 12px;box-shadow:var(--shadow)}
+li.row.done{opacity:.55}
+li.row.done .u{text-decoration:line-through}
+.avatar{flex:none;width:42px;height:42px;border-radius:999px;display:grid;place-items:center;
+  font-weight:800;font-size:17px;color:#fff;text-transform:uppercase}
+.who{flex:1;min-width:0}
+.who .u{font-weight:700;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block;color:var(--ink)}
+.who .d{font-size:12.5px;color:var(--mut)}
+.act{display:flex;gap:6px;flex:none}
+.act button, .act a.open{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;
+  border:1px solid var(--line);color:var(--mut);background:var(--bg)}
+.act button:active, .act a.open:active{transform:scale(.92)}
+.act button.on-done{background:var(--ok-soft);color:var(--ok);border-color:transparent}
+.act button.on-prot{background:var(--accent-soft);color:var(--accent);border-color:transparent}
+.empty{padding:44px 16px;text-align:center;color:var(--mut);font-size:14.5px}
+.empty .big{font-size:34px;margin-bottom:8px}
+.more{width:100%;margin-top:12px;padding:13px;border-radius:var(--r);background:var(--card);
+  border:1px solid var(--line);font-weight:700;font-size:14px;color:var(--accent)}
+
+.footer-note{margin-top:26px;font-size:12.5px;color:var(--mut);text-align:center;line-height:1.6}
+.footer-note a{font-weight:600}
+
+/* ---------- hoja de ajustes ---------- */
+dialog{border:none;border-radius:20px 20px 0 0;background:var(--card);color:var(--ink);
+  width:100%;max-width:560px;margin:auto auto 0;padding:20px 20px calc(20px + env(safe-area-inset-bottom))}
+dialog::backdrop{background:rgba(20,8,16,.5)}
+dialog h3{font-size:17px;font-weight:800;margin-bottom:14px}
+dialog .opt{display:flex;width:100%;align-items:center;gap:12px;padding:13px 4px;
+  border-bottom:1px solid var(--line);font-size:15px;font-weight:600;text-align:left}
+dialog .opt:last-of-type{border-bottom:none}
+dialog .opt svg{color:var(--mut)}
+dialog .opt.danger{color:var(--accent)}
+dialog .opt.danger svg{color:var(--accent)}
+
+@media (prefers-reduced-motion: reduce){
+  *{transition:none !important;animation:none !important}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="logo" aria-hidden="true">¿?</div>
+    <h1>¿Quién no me sigue?</h1>
+    <div class="spacer"></div>
+    <button class="icon-btn" id="btnMenu" aria-label="Ajustes" hidden>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg>
+    </button>
+  </header>
+
+  <!-- ============ ONBOARDING ============ -->
+  <section id="viewStart">
+    <div class="hero">
+      <span class="badge">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/></svg>
+        Sin contraseña · Sin baneos
+      </span>
+      <h2>Descubre quién no te sigue de vuelta</h2>
+      <p>Usa la exportación oficial de tus datos de Instagram. Todo se analiza aquí, en tu móvil: nada sale de tu dispositivo y tu cuenta no corre ningún riesgo.</p>
+    </div>
+
+    <div class="steps">
+      <div class="step"><span class="n">1</span><div>
+        <h3>Pide tus datos a Instagram</h3>
+        <p>En Instagram: <b>Perfil → ☰ → Tu actividad → Descargar tu información → Descargar o transferir información</b>.</p>
+      </div></div>
+      <div class="step"><span class="n">2</span><div>
+        <h3>Elige solo «Seguidores y seguidos»</h3>
+        <p>Selecciona <b>Parte de tu información → Seguidores y seguidos</b>, formato <b>JSON</b> y periodo <b>Desde el principio</b>. Suele llegar en pocos minutos.</p>
+      </div></div>
+      <div class="step"><span class="n">3</span><div>
+        <h3>Carga el ZIP aquí</h3>
+        <p>Descarga el archivo desde el correo o desde Instagram y súbelo con el botón de abajo. También valen los JSON sueltos.</p>
+      </div></div>
+    </div>
+
+    <input type="file" id="fileInput" accept=".zip,.json,.html,.htm" multiple hidden>
+    <button class="cta" id="btnLoad">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m0 0L7 9m5-5l5 5"/><path d="M4 17v2a1.5 1.5 0 0 0 1.5 1.5h13A1.5 1.5 0 0 0 20 19v-2"/></svg>
+      Cargar mi archivo ZIP
+    </button>
+    <button class="cta secondary" id="btnDemo">Probar con datos de ejemplo</button>
+
+    <div class="drop-hint">…o arrastra aquí el ZIP / los JSON</div>
+    <div class="err" id="errBox" role="alert"></div>
+
+    <p class="privacy">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+      Tus datos nunca se suben a ningún servidor. La app funciona incluso sin conexión y puedes borrarlo todo cuando quieras.
+    </p>
+  </section>
+
+  <!-- ============ RESULTADOS ============ -->
+  <section id="viewResults" hidden>
+    <div class="stats">
+      <div class="stat"><div class="v" id="stFollowing">–</div><div class="l">Sigues</div></div>
+      <div class="stat"><div class="v" id="stFollowers">–</div><div class="l">Te siguen</div></div>
+      <div class="stat hot"><div class="v" id="stNot">–</div><div class="l">No te siguen</div></div>
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="Listas">
+      <button role="tab" data-tab="not" aria-selected="true">No te siguen <span class="c" id="cNot"></span></button>
+      <button role="tab" data-tab="fans" aria-selected="false">Fans <span class="c" id="cFans"></span></button>
+      <button role="tab" data-tab="prot" aria-selected="false">Protegidos <span class="c" id="cProt"></span></button>
+    </div>
+
+    <div class="toolbar">
+      <label class="search">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input type="search" id="q" placeholder="Buscar usuario…" autocomplete="off">
+      </label>
+      <select class="sort" id="sort" aria-label="Ordenar">
+        <option value="old">Más antiguos</option>
+        <option value="new">Más recientes</option>
+        <option value="az">A – Z</option>
+      </select>
+    </div>
+
+    <div class="tip" id="paceTip">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+      <span><b>Ve con calma:</b> abre cada perfil y deja de seguir a mano, sin superar unos <b>50–60 al día</b> en tandas pequeñas. Así Instagram lo ve como actividad normal y tu cuenta queda a salvo.</span>
+    </div>
+
+    <ul class="list" id="list"></ul>
+    <div class="empty" id="emptyMsg" hidden></div>
+    <button class="more" id="btnMore" hidden>Mostrar más</button>
+
+    <p class="footer-note" id="loadedNote"></p>
+  </section>
+
+  <p class="footer-note">
+    Hecho para limpiar tu Instagram sin ponerlo en riesgo. Las apps que piden tu contraseña
+    y dejan de seguir automáticamente violan las normas de Instagram y provocan bloqueos.
+    Esta, no: tú tienes el control.
+  </p>
+</div>
+
+<!-- hoja de ajustes -->
+<dialog id="sheet">
+  <h3>Ajustes</h3>
+  <button class="opt" id="optReload">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.3"/><path d="M21 4v5h-5"/></svg>
+    Cargar una exportación nueva
+  </button>
+  <button class="opt" id="optExport">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12m0 0 5-5m-5 5-5-5"/><path d="M4 19h16"/></svg>
+    Copiar lista de «no te siguen»
+  </button>
+  <button class="opt danger" id="optWipe">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2m-9 0 1 13a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1l1-13"/></svg>
+    Borrar todos los datos de la app
+  </button>
+</dialog>
+
+<script>
+"use strict";
+/* ================= estado ================= */
+const LS_KEY = "quiennomesigue.v1";
+const PAGE = 60;
+let state = null;          // {followers:[u], following:[[u,ts]], done:{u:1}, prot:{u:1}, loadedAt}
+let tab = "not";
+let shown = PAGE;
+
+const $ = (id) => document.getElementById(id);
+const viewStart = $("viewStart"), viewResults = $("viewResults");
+
+/* ================= utilidades ================= */
+function save(){ try{ localStorage.setItem(LS_KEY, JSON.stringify(state)); }catch(e){} }
+function load(){
+  try{ const s = JSON.parse(localStorage.getItem(LS_KEY)); return (s && s.following) ? s : null; }
+  catch(e){ return null; }
+}
+function showError(msg){
+  const b = $("errBox"); b.textContent = msg; b.classList.add("show");
+}
+function hue(u){
+  let h = 0;
+  for (let i = 0; i < u.length; i++) h = (h * 31 + u.charCodeAt(i)) % 360;
+  return h;
+}
+const fmtDate = new Intl.DateTimeFormat("es", { month: "short", year: "numeric" });
+const fmtFull = new Intl.DateTimeFormat("es", { dateStyle: "medium", timeStyle: "short" });
+
+/* ================= lectura de archivos ================= */
+const RE_FOLLOWERS = /(^|\/)followers(_\d+)?\.(json|html?)$/i;
+const RE_FOLLOWING = /(^|\/)following\.(json|html?)$/i;
+
+async function unzip(file){
+  const buf = new Uint8Array(await file.arrayBuffer());
+  const dv = new DataView(buf.buffer);
+  let eocd = -1;
+  const stop = Math.max(0, buf.length - 22 - 65536);
+  for (let i = buf.length - 22; i >= stop; i--){
+    if (dv.getUint32(i, true) === 0x06054b50){ eocd = i; break; }
+  }
+  if (eocd < 0) throw new Error("zip");
+  const count = dv.getUint16(eocd + 10, true);
+  let off = dv.getUint32(eocd + 16, true);
+  const out = [];
+  for (let n = 0; n < count; n++){
+    if (dv.getUint32(off, true) !== 0x02014b50) break;
+    const method   = dv.getUint16(off + 10, true);
+    const csize    = dv.getUint32(off + 20, true);
+    const nameLen  = dv.getUint16(off + 28, true);
+    const extraLen = dv.getUint16(off + 30, true);
+    const cmtLen   = dv.getUint16(off + 32, true);
+    const lho      = dv.getUint32(off + 42, true);
+    const name = new TextDecoder().decode(buf.subarray(off + 46, off + 46 + nameLen));
+    out.push({ name, method, csize, lho });
+    off += 46 + nameLen + extraLen + cmtLen;
+  }
+  return {
+    entries: out,
+    async text(e){
+      const nl = dv.getUint16(e.lho + 26, true), el = dv.getUint16(e.lho + 28, true);
+      const start = e.lho + 30 + nl + el;
+      const data = buf.subarray(start, start + e.csize);
+      if (e.method === 0) return new TextDecoder().decode(data);
+      const ds = new DecompressionStream("deflate-raw");
+      return await new Response(new Blob([data]).stream().pipeThrough(ds)).text();
+    }
+  };
+}
+
+function parseJsonList(text){
+  // Formato de Instagram: [{string_list_data:[{value, href, timestamp}]}]
+  // following.json llega envuelto en {relationships_following:[...]}
+  const j = JSON.parse(text);
+  const arr = Array.isArray(j) ? j : (j.relationships_following || j.relationships_followers || []);
+  const out = [];
+  for (const it of arr){
+    const d = it && it.string_list_data && it.string_list_data[0];
+    if (!d) continue;
+    let u = d.value || "";
+    if (!u && d.href) u = d.href.replace(/\/+$/, "").split("/").pop();
+    u = u.trim().toLowerCase();
+    if (u) out.push([u, (d.timestamp || 0) * 1000]);
+  }
+  return out;
+}
+
+function parseHtmlList(text){
+  const out = []; const seen = new Set();
+  const re = /instagram\.com\/([A-Za-z0-9._]{1,60})/g;
+  const skip = new Set(["p","reel","explore","accounts","stories","direct"]);
+  let m;
+  while ((m = re.exec(text))){
+    const u = m[1].toLowerCase();
+    if (!skip.has(u) && !seen.has(u)){ seen.add(u); out.push([u, 0]); }
+  }
+  return out;
+}
+
+async function ingest(files){
+  const followers = new Map(), following = new Map();
+  const put = (map, list) => list.forEach(([u, ts]) => { if (!map.has(u)) map.set(u, ts); });
+  const route = (name, text) => {
+    const isJson = /\.json$/i.test(name);
+    const list = isJson ? parseJsonList(text) : parseHtmlList(text);
+    if (RE_FOLLOWING.test(name)) put(following, list);
+    else if (RE_FOLLOWERS.test(name)) put(followers, list);
+  };
+
+  for (const f of files){
+    if (/\.zip$/i.test(f.name)){
+      const z = await unzip(f);
+      for (const e of z.entries){
+        if (RE_FOLLOWERS.test(e.name) || RE_FOLLOWING.test(e.name)){
+          route(e.name, await z.text(e));
+        }
+      }
+    } else {
+      route(f.name, await f.text());
+    }
+  }
+  return { followers, following };
+}
+
+async function handleFiles(files){
+  if (!files || !files.length) return;
+  $("errBox").classList.remove("show");
+  try{
+    const { followers, following } = await ingest([...files]);
+    if (!following.size){
+      showError("No he encontrado tus listas en ese archivo. Comprueba que la exportación incluye «Seguidores y seguidos» (en formato JSON) y que subes el ZIP completo o los archivos followers_1.json y following.json.");
+      return;
+    }
+    if (!followers.size){
+      showError("He encontrado a quién sigues, pero falta la lista de seguidores (followers_1.json). Sube el ZIP completo para poder compararlas.");
+      return;
+    }
+    const prev = state || {};
+    state = {
+      followers: [...followers.keys()],
+      following: [...following.entries()],
+      done: prev.done || {},
+      prot: prev.prot || {},
+      loadedAt: Date.now(),
+      demo: false
+    };
+    save();
+    shown = PAGE;
+    render();
+  }catch(e){
+    showError("No he podido leer el archivo. Asegúrate de subir el ZIP tal cual lo envía Instagram, o los JSON de la carpeta «followers_and_following».");
+  }
+}
+
+/* ================= datos derivados ================= */
+function derive(){
+  const fSet = new Set(state.followers);
+  const fMap = new Map(state.following);
+  const not = [], fans = [], prot = [];
+  for (const [u, ts] of fMap){
+    if (state.prot[u]) { prot.push([u, ts]); continue; }
+    if (!fSet.has(u)) not.push([u, ts]);
+  }
+  for (const u of fSet){ if (!fMap.has(u)) fans.push([u, 0]); }
+  return { not, fans, prot, nFollowing: fMap.size, nFollowers: fSet.size };
+}
+
+/* ================= render ================= */
+function render(){
+  const has = !!state;
+  viewStart.hidden = has;
+  viewResults.hidden = !has;
+  $("btnMenu").hidden = !has;
+  if (!has) return;
+
+  const d = derive();
+  $("stFollowing").textContent = d.nFollowing.toLocaleString("es");
+  $("stFollowers").textContent = d.nFollowers.toLocaleString("es");
+  $("stNot").textContent = d.not.length.toLocaleString("es");
+  $("cNot").textContent = d.not.length;
+  $("cFans").textContent = d.fans.length;
+  $("cProt").textContent = d.prot.length;
+
+  document.querySelectorAll(".tabs [role=tab]").forEach(b =>
+    b.setAttribute("aria-selected", String(b.dataset.tab === tab)));
+  $("paceTip").hidden = tab !== "not";
+
+  let rows = tab === "not" ? d.not : tab === "fans" ? d.fans : d.prot;
+
+  const q = $("q").value.trim().toLowerCase();
+  if (q) rows = rows.filter(([u]) => u.includes(q));
+
+  const mode = $("sort").value;
+  rows = rows.slice();
+  if (mode === "az") rows.sort((a, b) => a[0].localeCompare(b[0]));
+  else rows.sort((a, b) => (mode === "old" ? a[1] - b[1] : b[1] - a[1]));
+  if (tab === "not") rows.sort((a, b) => (state.done[a[0]] ? 1 : 0) - (state.done[b[0]] ? 1 : 0));
+
+  const list = $("list");
+  list.innerHTML = "";
+  const frag = document.createDocumentFragment();
+  for (const [u, ts] of rows.slice(0, shown)) frag.appendChild(rowEl(u, ts));
+  list.appendChild(frag);
+
+  $("btnMore").hidden = rows.length <= shown;
+  const empty = $("emptyMsg");
+  empty.hidden = rows.length > 0;
+  if (!rows.length){
+    empty.innerHTML = q
+      ? `<div class="big">🔍</div>No hay resultados para «${q.replace(/[<>&]/g,"")}»`
+      : tab === "not" ? `<div class="big">🎉</div>¡Todo limpio! Todas las cuentas que sigues te siguen de vuelta.`
+      : tab === "fans" ? `<div class="big">🤝</div>No tienes fans pendientes: sigues a todos tus seguidores.`
+      : `<div class="big">🛡️</div>Aún no has protegido ninguna cuenta.<br>Protege a famosos, marcas o amigos que no quieres dejar de seguir.`;
+  }
+
+  $("loadedNote").textContent =
+    (state.demo ? "Datos de ejemplo · " : "") +
+    "Exportación cargada el " + fmtFull.format(state.loadedAt) +
+    " · " + Object.keys(state.done).length + " marcados como hechos";
+}
+
+function rowEl(u, ts){
+  const li = document.createElement("li");
+  li.className = "row" + (state.done[u] ? " done" : "");
+
+  const av = document.createElement("span");
+  av.className = "avatar";
+  av.style.background = `hsl(${hue(u)} 55% 45%)`;
+  av.textContent = u[0];
+
+  const who = document.createElement("div");
+  who.className = "who";
+  const uu = document.createElement("span"); uu.className = "u"; uu.textContent = "@" + u;
+  const dd = document.createElement("span"); dd.className = "d";
+  dd.textContent = tab === "fans" ? "Te sigue y tú no" : (ts ? "Le sigues desde " + fmtDate.format(ts) : "Le sigues");
+  who.append(uu, dd);
+
+  const act = document.createElement("div");
+  act.className = "act";
+
+  const open = document.createElement("a");
+  open.className = "open";
+  open.href = "https://www.instagram.com/" + encodeURIComponent(u) + "/";
+  open.target = "_blank"; open.rel = "noopener";
+  open.setAttribute("aria-label", "Abrir @" + u + " en Instagram");
+  open.innerHTML = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M20 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h5"/></svg>';
+
+  const prot = document.createElement("button");
+  prot.className = state.prot[u] ? "on-prot" : "";
+  prot.setAttribute("aria-label", (state.prot[u] ? "Quitar protección a" : "Proteger a") + " @" + u);
+  prot.innerHTML = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/></svg>';
+  prot.onclick = () => { state.prot[u] ? delete state.prot[u] : state.prot[u] = 1; save(); render(); };
+
+  const done = document.createElement("button");
+  done.className = state.done[u] ? "on-done" : "";
+  done.setAttribute("aria-label", "Marcar @" + u + " como hecho");
+  done.innerHTML = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg>';
+  done.onclick = () => { state.done[u] ? delete state.done[u] : state.done[u] = 1; save(); render(); };
+
+  if (tab === "fans") act.append(open);
+  else act.append(open, prot, done);
+  li.append(av, who, act);
+  return li;
+}
+
+/* ================= eventos ================= */
+$("btnLoad").onclick = () => $("fileInput").click();
+$("fileInput").onchange = (e) => handleFiles(e.target.files);
+
+document.querySelectorAll(".tabs [role=tab]").forEach(b => {
+  b.onclick = () => { tab = b.dataset.tab; shown = PAGE; $("q").value = ""; render(); };
+});
+$("q").oninput = () => { shown = PAGE; render(); };
+$("sort").onchange = () => render();
+$("btnMore").onclick = () => { shown += PAGE; render(); };
+
+["dragover", "dragenter"].forEach(ev => document.body.addEventListener(ev, e => {
+  e.preventDefault(); document.body.classList.add("dragging");
+}));
+["dragleave", "drop"].forEach(ev => document.body.addEventListener(ev, e => {
+  e.preventDefault(); document.body.classList.remove("dragging");
+}));
+document.body.addEventListener("drop", e => handleFiles(e.dataTransfer.files));
+
+const sheet = $("sheet");
+$("btnMenu").onclick = () => sheet.showModal();
+sheet.onclick = (e) => { if (e.target === sheet) sheet.close(); };
+$("optReload").onclick = () => { sheet.close(); $("fileInput").click(); };
+$("optExport").onclick = async () => {
+  const d = derive();
+  const txt = d.not.map(([u]) => "@" + u).join("\n");
+  try{ await navigator.clipboard.writeText(txt); alert("Lista copiada (" + d.not.length + " cuentas)."); }
+  catch(e){ alert(txt.slice(0, 2000)); }
+  sheet.close();
+};
+$("optWipe").onclick = () => {
+  if (confirm("¿Borrar todos los datos guardados en esta app?")){
+    localStorage.removeItem(LS_KEY); state = null; sheet.close(); render();
+  }
+};
+
+/* ================= demo ================= */
+$("btnDemo").onclick = () => {
+  const names = ["viajes.marta","carlos_fit","la.cocina.de.ana","futbolmadrid_","dj_nocturno","fotografia.luz","mireia.arte","pablo.dev","gatitos_diarios","moda_lowcost","rutasenbici","el_lector_voraz","tattoo.ink.es","planta_lovers","risasymemes","chef.romero","yoga.contigo","viajerosinmaletas","tu_amiga_laura","noticias.rapidas","surfencantabria","madrid.secreto","dulcesdecasa","monta_tu_pc","cine.clasico.es"];
+  const now = Date.now(), year = 31536e6;
+  const following = names.map((u, i) => [u, now - ((i * 137) % 48) / 48 * 3 * year]);
+  const followers = names.filter((_, i) => i % 3 !== 0).concat(["nueva_fan_88","apoyo.local"]);
+  state = { followers, following, done: {}, prot: {}, loadedAt: now, demo: true };
+  save(); shown = PAGE; render();
+};
+
+/* ================= arranque ================= */
+state = load();
+render();
+if ("serviceWorker" in navigator && location.protocol === "https:"){
+  addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+}
+</script>
+</body>
+</html>
