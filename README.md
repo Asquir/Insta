@@ -18,13 +18,26 @@ Esta app hace lo mismo de forma segura:
 1. En Instagram: **Perfil → ☰ → Tu actividad → Descargar tu información → Descargar o transferir información**.
 2. Elige **Parte de tu información → Seguidores y seguidos**, formato **JSON**, periodo **Desde el principio**. El archivo suele llegar en pocos minutos.
 3. Abre la app y **carga el ZIP** (o los archivos `followers_1.json` y `following.json` sueltos; también acepta la exportación en HTML).
-4. Verás tres listas:
-   - **No te siguen** — cuentas que sigues y no te siguen de vuelta. Toca el botón de abrir para ir a su perfil en Instagram y dejar de seguir a mano; márcalo como hecho ✓.
+4. Verás cuatro listas:
+   - **No te siguen** — cuentas que sigues y no te siguen de vuelta. Toca cualquier fila para abrir su perfil en Instagram y dejar de seguir a mano; márcala como hecha ✓.
    - **Fans** — gente que te sigue y tú no sigues.
+   - **Solicitudes** — solicitudes de seguimiento que enviaste a cuentas privadas y **nunca te aceptaron**; cancelarlas también limpia tu perfil.
    - **Protegidos** 🛡️ — cuentas que quieres conservar aunque no te sigan (famosos, marcas, amigos).
-5. Consejo de seguridad integrado: no dejes de seguir a más de **50–60 cuentas al día**, en tandas pequeñas.
 
-El progreso (hechos y protegidos) se guarda en el dispositivo, hay buscador, ordenación por antigüedad y modo claro/oscuro automático.
+## Modo limpieza 🧹
+
+La forma más fácil de dejar de seguir: repasa las cuentas **una a una** con botones grandes.
+
+1. Toca **Modo limpieza**: verás la primera cuenta pendiente (las más antiguas primero).
+2. **Abrir en Instagram** → dejas de seguir allí → vuelves y tocas **«Sí, dejado de seguir»**.
+3. ¿Quieres conservarla? **🛡 Mantener**. ¿No lo tienes claro? **Saltar**.
+4. Un **anillo contador diario (0/50)** te avisa cuando llegas al límite seguro del día, para que Instagram nunca vea un comportamiento raro.
+
+## Otras funciones
+
+- Tarjeta de **salud de tu cuenta**: qué porcentaje de la gente que sigues te corresponde.
+- El progreso (hechos y protegidos) se guarda en el dispositivo.
+- Buscador, ordenación por antigüedad y modo claro/oscuro automático.
 
 ## Cómo instalarla en el móvil
 

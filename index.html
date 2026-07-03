@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#C92A63">
+<meta name="theme-color" content="#DD2A7B">
 <meta name="description" content="Descubre quién no te sigue de vuelta en Instagram usando tu exportación oficial de datos. Todo se procesa en tu móvil: sin contraseñas, sin riesgo de baneo.">
 <title>¿Quién no me sigue?</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -11,33 +11,36 @@
 <link rel="apple-touch-icon" href="icons/icon.svg">
 <style>
 :root{
-  --bg:#FAF6F8; --card:#FFFFFF; --ink:#241A20; --mut:#85707C; --line:#EFE2E9;
-  --accent:#C92A63; --accent-ink:#FFFFFF; --accent-soft:#FBE9F0;
+  --bg:#FBF6F8; --card:#FFFFFF; --ink:#27161F; --mut:#8A7280; --line:#F1E2EA;
+  --g1:#F7A14B; --g2:#E1306C; --g3:#8E44AD;
+  --grad:linear-gradient(120deg,var(--g1),var(--g2) 55%,var(--g3));
+  --accent:#DD2A7B; --accent-ink:#FFFFFF; --accent-soft:#FCE9F1;
   --ok:#1F8A53; --ok-soft:#E4F4EA; --warn:#9A6208; --warn-soft:#FBF1DD;
-  --shadow:0 1px 2px rgba(60,20,40,.06),0 6px 20px -8px rgba(60,20,40,.10);
-  --r:16px;
+  --shadow:0 1px 2px rgba(90,20,55,.05),0 10px 28px -12px rgba(90,20,55,.14);
+  --r:20px;
 }
 @media (prefers-color-scheme: dark){
   :root{
-    --bg:#171018; --card:#211823; --ink:#F5ECF2; --mut:#A48D9B; --line:#37293A;
-    --accent:#F0568F; --accent-ink:#2A0716; --accent-soft:#3A1C2C;
+    --bg:#150E14; --card:#211621; --ink:#F7ECF2; --mut:#A98D9D; --line:#3A2637;
+    --accent:#F0568F; --accent-ink:#FFFFFF; --accent-soft:#3C1A2C;
     --ok:#54C58C; --ok-soft:#1B3227; --warn:#E5A94E; --warn-soft:#382C17;
-    --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px -10px rgba(0,0,0,.5);
+    --shadow:0 1px 2px rgba(0,0,0,.45),0 12px 30px -12px rgba(0,0,0,.55);
   }
 }
 :root[data-theme="light"]{
-  --bg:#FAF6F8; --card:#FFFFFF; --ink:#241A20; --mut:#85707C; --line:#EFE2E9;
-  --accent:#C92A63; --accent-ink:#FFFFFF; --accent-soft:#FBE9F0;
+  --bg:#FBF6F8; --card:#FFFFFF; --ink:#27161F; --mut:#8A7280; --line:#F1E2EA;
+  --accent:#DD2A7B; --accent-ink:#FFFFFF; --accent-soft:#FCE9F1;
   --ok:#1F8A53; --ok-soft:#E4F4EA; --warn:#9A6208; --warn-soft:#FBF1DD;
-  --shadow:0 1px 2px rgba(60,20,40,.06),0 6px 20px -8px rgba(60,20,40,.10);
+  --shadow:0 1px 2px rgba(90,20,55,.05),0 10px 28px -12px rgba(90,20,55,.14);
 }
 :root[data-theme="dark"]{
-  --bg:#171018; --card:#211823; --ink:#F5ECF2; --mut:#A48D9B; --line:#37293A;
-  --accent:#F0568F; --accent-ink:#2A0716; --accent-soft:#3A1C2C;
+  --bg:#150E14; --card:#211621; --ink:#F7ECF2; --mut:#A98D9D; --line:#3A2637;
+  --accent:#F0568F; --accent-ink:#FFFFFF; --accent-soft:#3C1A2C;
   --ok:#54C58C; --ok-soft:#1B3227; --warn:#E5A94E; --warn-soft:#382C17;
-  --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px -10px rgba(0,0,0,.5);
+  --shadow:0 1px 2px rgba(0,0,0,.45),0 12px 30px -12px rgba(0,0,0,.55);
 }
 *{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none !important}
 html{-webkit-text-size-adjust:100%}
 body{
   background:var(--bg);color:var(--ink);
@@ -48,15 +51,13 @@ body{
 .wrap{max-width:560px;margin:0 auto;padding:0 16px 48px}
 button{font:inherit;cursor:pointer;border:none;background:none;color:inherit}
 a{color:var(--accent);text-decoration:none}
-:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:8px}
+.grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 
 /* ---------- cabecera ---------- */
-header.top{
-  display:flex;align-items:center;gap:10px;
-  padding:calc(14px + env(safe-area-inset-top)) 0 10px;
-}
-.logo{width:34px;height:34px;flex:none;border-radius:10px;background:var(--accent);
-  display:grid;place-items:center;color:var(--accent-ink);font-weight:800;font-size:17px}
+header.top{display:flex;align-items:center;gap:10px;padding:calc(14px + env(safe-area-inset-top)) 0 10px}
+.logo{width:36px;height:36px;flex:none;border-radius:12px;background:var(--grad);
+  display:grid;place-items:center;color:#fff;font-weight:800;font-size:17px}
 header.top h1{font-size:19px;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
 header.top .spacer{flex:1}
 .icon-btn{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;
@@ -65,93 +66,162 @@ header.top .spacer{flex:1}
 
 /* ---------- onboarding ---------- */
 .hero{padding:26px 0 8px}
-.hero h2{font-size:30px;font-weight:800;letter-spacing:-.03em;line-height:1.15;text-wrap:balance}
-.hero p{color:var(--mut);margin-top:10px;max-width:46ch}
+.hero h2{font-size:clamp(30px,8.5vw,38px);font-weight:800;letter-spacing:-.035em;line-height:1.1;text-wrap:balance}
+.hero p{color:var(--mut);margin-top:12px;max-width:46ch}
 .badge{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;
   letter-spacing:.06em;text-transform:uppercase;color:var(--ok);
   background:var(--ok-soft);border-radius:999px;padding:5px 12px;margin-bottom:14px}
 .steps{display:flex;flex-direction:column;gap:10px;margin:22px 0}
 .step{display:flex;gap:14px;background:var(--card);border:1px solid var(--line);
   border-radius:var(--r);padding:16px;box-shadow:var(--shadow)}
-.step .n{flex:none;width:30px;height:30px;border-radius:999px;background:var(--accent-soft);
-  color:var(--accent);font-weight:800;display:grid;place-items:center;font-size:14px}
+.step .n{flex:none;width:30px;height:30px;border-radius:999px;background:var(--grad);
+  color:#fff;font-weight:800;display:grid;place-items:center;font-size:14px}
 .step h3{font-size:15px;font-weight:700}
 .step p{font-size:14px;color:var(--mut);margin-top:2px}
 .step p b{color:var(--ink);font-weight:600}
 .cta{display:flex;width:100%;align-items:center;justify-content:center;gap:10px;
-  background:var(--accent);color:var(--accent-ink);font-weight:800;font-size:17px;
+  background:var(--grad);color:#fff;font-weight:800;font-size:17px;
   border-radius:var(--r);padding:17px;box-shadow:var(--shadow)}
 .cta:active{transform:scale(.98)}
 .cta.secondary{background:var(--card);color:var(--ink);border:1px solid var(--line);
   font-weight:600;font-size:15px;padding:13px;margin-top:10px}
-.privacy{display:flex;gap:10px;align-items:flex-start;margin-top:18px;
-  font-size:13px;color:var(--mut)}
+.privacy{display:flex;gap:10px;align-items:flex-start;margin-top:18px;font-size:13px;color:var(--mut)}
 .privacy svg{flex:none;margin-top:2px;color:var(--ok)}
 .drop-hint{border:2px dashed var(--line);border-radius:var(--r);padding:14px;
   text-align:center;font-size:13px;color:var(--mut);margin-top:14px}
 body.dragging .drop-hint{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
-.err{background:var(--warn-soft);color:var(--warn);border-radius:12px;padding:12px 14px;
+.err{background:var(--warn-soft);color:var(--warn);border-radius:14px;padding:12px 14px;
   font-size:14px;margin-top:14px;display:none}
 .err.show{display:block}
 
 /* ---------- resultados ---------- */
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:6px 0 14px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:6px 0 10px}
 .stat{background:var(--card);border:1px solid var(--line);border-radius:var(--r);
   padding:12px 8px;text-align:center;box-shadow:var(--shadow)}
-.stat .v{font-size:22px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.stat .v{font-size:23px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .stat .l{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--mut);margin-top:2px}
-.stat.hot .v{color:var(--accent)}
+.stat.hot .v{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+.health{background:var(--card);border:1px solid var(--line);border-radius:var(--r);
+  padding:14px 16px;box-shadow:var(--shadow);margin-bottom:14px}
+.health .row1{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.health .t{font-size:13.5px;font-weight:700}
+.health .pct{font-size:15px;font-weight:800;font-variant-numeric:tabular-nums}
+.health .bar{height:8px;border-radius:999px;background:var(--line);margin-top:9px;overflow:hidden}
+.health .bar i{display:block;height:100%;border-radius:999px;background:var(--grad);transition:width .5s ease}
+.health .sub{font-size:12.5px;color:var(--mut);margin-top:8px}
+
+.clean-cta{display:flex;align-items:center;gap:12px;width:100%;background:var(--grad);
+  color:#fff;border-radius:var(--r);padding:15px 16px;margin-bottom:14px;
+  box-shadow:var(--shadow);text-align:left}
+.clean-cta:active{transform:scale(.98)}
+.clean-cta .em{font-size:24px}
+.clean-cta .tt{font-weight:800;font-size:16px}
+.clean-cta .ss{font-size:13px;opacity:.9}
+.clean-cta .go{margin-left:auto;font-size:20px}
 
 .tabs{display:flex;gap:6px;background:var(--card);border:1px solid var(--line);
-  border-radius:999px;padding:4px;margin-bottom:12px;box-shadow:var(--shadow)}
-.tabs button{flex:1;border-radius:999px;padding:9px 4px;font-size:13.5px;font-weight:700;
+  border-radius:999px;padding:4px;margin-bottom:12px;box-shadow:var(--shadow);
+  overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:1;border-radius:999px;padding:9px 10px;font-size:13.5px;font-weight:700;
   color:var(--mut);white-space:nowrap}
-.tabs button[aria-selected="true"]{background:var(--accent);color:var(--accent-ink)}
-.tabs button .c{font-variant-numeric:tabular-nums;opacity:.75;font-weight:600}
+.tabs button[aria-selected="true"]{background:var(--grad);color:#fff}
+.tabs button .c{font-variant-numeric:tabular-nums;opacity:.8;font-weight:600}
 
 .toolbar{display:flex;gap:8px;margin-bottom:12px}
 .search{flex:1;display:flex;align-items:center;gap:8px;background:var(--card);
-  border:1px solid var(--line);border-radius:12px;padding:0 12px}
+  border:1px solid var(--line);border-radius:14px;padding:0 12px}
 .search svg{color:var(--mut);flex:none}
 .search input{border:none;background:none;color:var(--ink);font:inherit;font-size:15px;
   width:100%;padding:11px 0;outline:none}
 .search input::placeholder{color:var(--mut)}
-select.sort{background:var(--card);border:1px solid var(--line);border-radius:12px;
+select.sort{background:var(--card);border:1px solid var(--line);border-radius:14px;
   color:var(--mut);font:inherit;font-size:13px;font-weight:600;padding:0 10px;max-width:130px}
 
 .tip{display:flex;gap:10px;background:var(--warn-soft);color:var(--warn);
-  border-radius:12px;padding:12px 14px;font-size:13.5px;margin-bottom:14px;line-height:1.45}
+  border-radius:14px;padding:12px 14px;font-size:13.5px;margin-bottom:14px;line-height:1.45}
 .tip svg{flex:none;margin-top:2px}
 .tip b{font-weight:700}
 
 ul.list{list-style:none;display:flex;flex-direction:column;gap:8px}
 li.row{display:flex;align-items:center;gap:12px;background:var(--card);
-  border:1px solid var(--line);border-radius:var(--r);padding:10px 12px;box-shadow:var(--shadow)}
-li.row.done{opacity:.55}
+  border:1px solid var(--line);border-radius:var(--r);padding:10px 12px;
+  box-shadow:var(--shadow);animation:pop .18s ease both}
+@keyframes pop{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+li.row.done{opacity:.5}
 li.row.done .u{text-decoration:line-through}
-.avatar{flex:none;width:42px;height:42px;border-radius:999px;display:grid;place-items:center;
-  font-weight:800;font-size:17px;color:#fff;text-transform:uppercase}
-.who{flex:1;min-width:0}
+.ring{flex:none;background:var(--grad);border-radius:999px;padding:2.5px;display:grid}
+.avatar{width:42px;height:42px;border-radius:999px;display:grid;place-items:center;
+  font-weight:800;font-size:17px;color:#fff;text-transform:uppercase;border:2.5px solid var(--card)}
+a.who{flex:1;min-width:0;color:inherit}
 .who .u{font-weight:700;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block;color:var(--ink)}
-.who .d{font-size:12.5px;color:var(--mut)}
+.who .d{font-size:12.5px;color:var(--mut);display:flex;align-items:center;gap:4px}
+.who .d svg{flex:none;opacity:.7}
 .act{display:flex;gap:6px;flex:none}
-.act button, .act a.open{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;
+.act button{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;
   border:1px solid var(--line);color:var(--mut);background:var(--bg)}
-.act button:active, .act a.open:active{transform:scale(.92)}
+.act button:active{transform:scale(.9)}
 .act button.on-done{background:var(--ok-soft);color:var(--ok);border-color:transparent}
 .act button.on-prot{background:var(--accent-soft);color:var(--accent);border-color:transparent}
 .empty{padding:44px 16px;text-align:center;color:var(--mut);font-size:14.5px}
-.empty .big{font-size:34px;margin-bottom:8px}
+.empty .big{font-size:44px;margin-bottom:10px;animation:cheer .5s ease both}
+@keyframes cheer{from{opacity:0;transform:scale(.5)}60%{transform:scale(1.15)}to{opacity:1;transform:scale(1)}}
 .more{width:100%;margin-top:12px;padding:13px;border-radius:var(--r);background:var(--card);
   border:1px solid var(--line);font-weight:700;font-size:14px;color:var(--accent)}
 
 .footer-note{margin-top:26px;font-size:12.5px;color:var(--mut);text-align:center;line-height:1.6}
-.footer-note a{font-weight:600}
+
+/* ---------- modo limpieza ---------- */
+#focus{position:fixed;inset:0;background:var(--bg);z-index:50;display:none;
+  flex-direction:column;padding:calc(14px + env(safe-area-inset-top)) 20px calc(20px + env(safe-area-inset-bottom))}
+#focus.open{display:flex}
+.f-top{display:flex;align-items:center;gap:12px}
+.f-top .close{width:38px;height:38px;border-radius:12px;background:var(--card);
+  border:1px solid var(--line);display:grid;place-items:center;color:var(--mut);flex:none}
+.f-prog{flex:1}
+.f-prog .txt{font-size:12.5px;font-weight:700;color:var(--mut);display:flex;justify-content:space-between}
+.f-prog .bar{height:6px;border-radius:999px;background:var(--line);margin-top:5px;overflow:hidden}
+.f-prog .bar i{display:block;height:100%;background:var(--grad);border-radius:999px;transition:width .3s ease}
+.f-daily{flex:none;width:44px;height:44px;border-radius:999px;display:grid;place-items:center;
+  font-size:12px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--ink);position:relative}
+.f-daily::before{content:"";position:absolute;inset:0;border-radius:999px;
+  background:conic-gradient(var(--accent) calc(var(--p)*1%), var(--line) 0)}
+.f-daily::after{content:"";position:absolute;inset:4px;border-radius:999px;background:var(--bg)}
+.f-daily span{position:relative;z-index:1}
+.f-card{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;gap:6px;min-height:0}
+.f-card .ring{padding:4px}
+.f-card .avatar{width:96px;height:96px;font-size:40px;border-width:4px}
+.f-card .u{font-size:24px;font-weight:800;letter-spacing:-.02em;margin-top:10px;word-break:break-all}
+.f-card .d{color:var(--mut);font-size:14px}
+.f-card .ask{margin-top:14px;font-size:15px;font-weight:700;color:var(--accent);
+  background:var(--accent-soft);border-radius:999px;padding:8px 18px;display:none}
+#focus.confirm .f-card .ask{display:block}
+.f-limit{display:none;background:var(--warn-soft);color:var(--warn);border-radius:14px;
+  padding:12px 14px;font-size:13.5px;text-align:center;margin-bottom:12px}
+#focus.limit .f-limit{display:block}
+.f-actions{display:flex;flex-direction:column;gap:10px}
+.f-btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;
+  border-radius:var(--r);padding:16px;font-weight:800;font-size:16px}
+.f-btn:active{transform:scale(.97)}
+.f-btn.primary{background:var(--grad);color:#fff;box-shadow:var(--shadow)}
+.f-btn.good{background:var(--ok-soft);color:var(--ok)}
+.f-row{display:flex;gap:10px}
+.f-row .f-btn{font-size:14px;font-weight:700;padding:13px;background:var(--card);
+  border:1px solid var(--line);color:var(--mut)}
+#focus .only-confirm{display:none}
+#focus.confirm .only-confirm{display:flex}
+#focus.confirm .only-idle{display:none}
+.f-done-all{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center}
+.f-done-all .big{font-size:60px;animation:cheer .5s ease both}
+.f-done-all h3{font-size:22px;font-weight:800}
+.f-done-all p{color:var(--mut);max-width:32ch}
 
 /* ---------- hoja de ajustes ---------- */
-dialog{border:none;border-radius:20px 20px 0 0;background:var(--card);color:var(--ink);
+dialog{border:none;border-radius:22px 22px 0 0;background:var(--card);color:var(--ink);
   width:100%;max-width:560px;margin:auto auto 0;padding:20px 20px calc(20px + env(safe-area-inset-bottom))}
-dialog::backdrop{background:rgba(20,8,16,.5)}
+dialog::backdrop{background:rgba(24,6,18,.55)}
 dialog h3{font-size:17px;font-weight:800;margin-bottom:14px}
 dialog .opt{display:flex;width:100%;align-items:center;gap:12px;padding:13px 4px;
   border-bottom:1px solid var(--line);font-size:15px;font-weight:600;text-align:left}
@@ -184,7 +254,7 @@ dialog .opt.danger svg{color:var(--accent)}
         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/></svg>
         Sin contraseña · Sin baneos
       </span>
-      <h2>Descubre quién no te sigue de vuelta</h2>
+      <h2>Descubre <span class="grad-text">quién no te sigue</span> de vuelta</h2>
       <p>Usa la exportación oficial de tus datos de Instagram. Todo se analiza aquí, en tu móvil: nada sale de tu dispositivo y tu cuenta no corre ningún riesgo.</p>
     </div>
 
@@ -227,10 +297,23 @@ dialog .opt.danger svg{color:var(--accent)}
       <div class="stat hot"><div class="v" id="stNot">–</div><div class="l">No te siguen</div></div>
     </div>
 
+    <div class="health">
+      <div class="row1"><span class="t">Salud de tu cuenta</span><span class="pct" id="healthPct">–</span></div>
+      <div class="bar"><i id="healthBar" style="width:0%"></i></div>
+      <p class="sub" id="healthSub"></p>
+    </div>
+
+    <button class="clean-cta" id="btnFocus">
+      <span class="em">🧹</span>
+      <span><span class="tt">Modo limpieza</span><br><span class="ss" id="focusSub">Repasa las cuentas una a una</span></span>
+      <span class="go">→</span>
+    </button>
+
     <div class="tabs" role="tablist" aria-label="Listas">
       <button role="tab" data-tab="not" aria-selected="true">No te siguen <span class="c" id="cNot"></span></button>
       <button role="tab" data-tab="fans" aria-selected="false">Fans <span class="c" id="cFans"></span></button>
-      <button role="tab" data-tab="prot" aria-selected="false">Protegidos <span class="c" id="cProt"></span></button>
+      <button role="tab" data-tab="pend" aria-selected="false">Solicitudes <span class="c" id="cPend"></span></button>
+      <button role="tab" data-tab="prot" aria-selected="false">🛡 <span class="c" id="cProt"></span></button>
     </div>
 
     <div class="toolbar">
@@ -247,7 +330,7 @@ dialog .opt.danger svg{color:var(--accent)}
 
     <div class="tip" id="paceTip">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-      <span><b>Ve con calma:</b> abre cada perfil y deja de seguir a mano, sin superar unos <b>50–60 al día</b> en tandas pequeñas. Así Instagram lo ve como actividad normal y tu cuenta queda a salvo.</span>
+      <span id="tipText"></span>
     </div>
 
     <ul class="list" id="list"></ul>
@@ -262,6 +345,47 @@ dialog .opt.danger svg{color:var(--accent)}
     y dejan de seguir automáticamente violan las normas de Instagram y provocan bloqueos.
     Esta, no: tú tienes el control.
   </p>
+</div>
+
+<!-- ============ MODO LIMPIEZA ============ -->
+<div id="focus" role="dialog" aria-label="Modo limpieza">
+  <div class="f-top">
+    <button class="close" id="fClose" aria-label="Salir del modo limpieza">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+    <div class="f-prog">
+      <div class="txt"><span>Modo limpieza</span><span id="fCount"></span></div>
+      <div class="bar"><i id="fBar" style="width:0%"></i></div>
+    </div>
+    <div class="f-daily" id="fDaily" title="Dejados de seguir hoy"><span id="fDailyTxt"></span></div>
+  </div>
+
+  <div class="f-card" id="fCard">
+    <span class="ring"><span class="avatar" id="fAvatar"></span></span>
+    <div class="u" id="fUser"></div>
+    <div class="d" id="fSince"></div>
+    <div class="ask">¿Has dejado de seguir a esta cuenta?</div>
+  </div>
+
+  <div class="f-done-all" id="fDoneAll" hidden>
+    <div class="big">🎉</div>
+    <h3>¡Lista terminada!</h3>
+    <p>Has repasado todas las cuentas pendientes. Tu Instagram queda mucho más limpio.</p>
+  </div>
+
+  <div class="f-limit">⏸ <b>Límite seguro de hoy alcanzado.</b> Ya llevas 50 unfollows: descansa y sigue mañana para que Instagram no vea nada raro.</div>
+
+  <div class="f-actions" id="fActions">
+    <button class="f-btn primary only-idle" id="fOpen">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M20 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h5"/></svg>
+      Abrir en Instagram
+    </button>
+    <button class="f-btn good only-confirm" id="fYes">✓ Sí, dejado de seguir</button>
+    <div class="f-row">
+      <button class="f-btn" id="fProt">🛡 Mantener</button>
+      <button class="f-btn" id="fSkip">Saltar →</button>
+    </div>
+  </div>
 </div>
 
 <!-- hoja de ajustes -->
@@ -286,7 +410,8 @@ dialog .opt.danger svg{color:var(--accent)}
 /* ================= estado ================= */
 const LS_KEY = "quiennomesigue.v1";
 const PAGE = 60;
-let state = null;          // {followers:[u], following:[[u,ts]], done:{u:1}, prot:{u:1}, loadedAt}
+const DAILY_LIMIT = 50;
+let state = null;   // {followers:[u], following:[[u,ts]], pending:[[u,ts]], done:{u:ts}, prot:{u:1}, loadedAt, demo}
 let tab = "not";
 let shown = PAGE;
 
@@ -296,16 +421,26 @@ const viewStart = $("viewStart"), viewResults = $("viewResults");
 /* ================= utilidades ================= */
 function save(){ try{ localStorage.setItem(LS_KEY, JSON.stringify(state)); }catch(e){} }
 function load(){
-  try{ const s = JSON.parse(localStorage.getItem(LS_KEY)); return (s && s.following) ? s : null; }
-  catch(e){ return null; }
+  try{
+    const s = JSON.parse(localStorage.getItem(LS_KEY));
+    if (!s || !s.following) return null;
+    s.pending = s.pending || [];
+    return s;
+  }catch(e){ return null; }
 }
-function showError(msg){
-  const b = $("errBox"); b.textContent = msg; b.classList.add("show");
-}
+function showError(msg){ const b = $("errBox"); b.textContent = msg; b.classList.add("show"); }
 function hue(u){
   let h = 0;
   for (let i = 0; i < u.length; i++) h = (h * 31 + u.charCodeAt(i)) % 360;
   return h;
+}
+function markDone(u){ state.done[u] = Date.now(); save(); }
+function isToday(ts){
+  const a = new Date(ts), b = new Date();
+  return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
+}
+function doneToday(){
+  return Object.values(state.done).filter(ts => ts > 1 && isToday(ts)).length;
 }
 const fmtDate = new Intl.DateTimeFormat("es", { month: "short", year: "numeric" });
 const fmtFull = new Intl.DateTimeFormat("es", { dateStyle: "medium", timeStyle: "short" });
@@ -313,6 +448,7 @@ const fmtFull = new Intl.DateTimeFormat("es", { dateStyle: "medium", timeStyle: 
 /* ================= lectura de archivos ================= */
 const RE_FOLLOWERS = /(^|\/)followers(_\d+)?\.(json|html?)$/i;
 const RE_FOLLOWING = /(^|\/)following\.(json|html?)$/i;
+const RE_PENDING   = /(^|\/)pending_follow_requests\.(json|html?)$/i;
 
 async function unzip(file){
   const buf = new Uint8Array(await file.arrayBuffer());
@@ -353,9 +489,11 @@ async function unzip(file){
 
 function parseJsonList(text){
   // Formato de Instagram: [{string_list_data:[{value, href, timestamp}]}]
-  // following.json llega envuelto en {relationships_following:[...]}
+  // Los .json de un solo tipo llegan envueltos: {relationships_following:[...]}, etc.
   const j = JSON.parse(text);
-  const arr = Array.isArray(j) ? j : (j.relationships_following || j.relationships_followers || []);
+  let arr = [];
+  if (Array.isArray(j)) arr = j;
+  else for (const v of Object.values(j)){ if (Array.isArray(v)){ arr = v; break; } }
   const out = [];
   for (const it of arr){
     const d = it && it.string_list_data && it.string_list_data[0];
@@ -381,20 +519,21 @@ function parseHtmlList(text){
 }
 
 async function ingest(files){
-  const followers = new Map(), following = new Map();
+  const followers = new Map(), following = new Map(), pending = new Map();
   const put = (map, list) => list.forEach(([u, ts]) => { if (!map.has(u)) map.set(u, ts); });
   const route = (name, text) => {
     const isJson = /\.json$/i.test(name);
     const list = isJson ? parseJsonList(text) : parseHtmlList(text);
     if (RE_FOLLOWING.test(name)) put(following, list);
     else if (RE_FOLLOWERS.test(name)) put(followers, list);
+    else if (RE_PENDING.test(name)) put(pending, list);
   };
 
   for (const f of files){
     if (/\.zip$/i.test(f.name)){
       const z = await unzip(f);
       for (const e of z.entries){
-        if (RE_FOLLOWERS.test(e.name) || RE_FOLLOWING.test(e.name)){
+        if (RE_FOLLOWERS.test(e.name) || RE_FOLLOWING.test(e.name) || RE_PENDING.test(e.name)){
           route(e.name, await z.text(e));
         }
       }
@@ -402,14 +541,14 @@ async function ingest(files){
       route(f.name, await f.text());
     }
   }
-  return { followers, following };
+  return { followers, following, pending };
 }
 
 async function handleFiles(files){
   if (!files || !files.length) return;
   $("errBox").classList.remove("show");
   try{
-    const { followers, following } = await ingest([...files]);
+    const { followers, following, pending } = await ingest([...files]);
     if (!following.size){
       showError("No he encontrado tus listas en ese archivo. Comprueba que la exportación incluye «Seguidores y seguidos» (en formato JSON) y que subes el ZIP completo o los archivos followers_1.json y following.json.");
       return;
@@ -422,6 +561,7 @@ async function handleFiles(files){
     state = {
       followers: [...followers.keys()],
       following: [...following.entries()],
+      pending: [...pending.entries()],
       done: prev.done || {},
       prot: prev.prot || {},
       loadedAt: Date.now(),
@@ -445,10 +585,19 @@ function derive(){
     if (!fSet.has(u)) not.push([u, ts]);
   }
   for (const u of fSet){ if (!fMap.has(u)) fans.push([u, 0]); }
-  return { not, fans, prot, nFollowing: fMap.size, nFollowers: fSet.size };
+  const pend = (state.pending || []).filter(([u]) => !state.prot[u]);
+  const mutual = [...fMap.keys()].filter(u => fSet.has(u)).length;
+  return { not, fans, prot, pend, mutual, nFollowing: fMap.size, nFollowers: fSet.size };
+}
+function focusQueue(d){
+  return d.not.filter(([u]) => !state.done[u]).sort((a, b) => a[1] - b[1]);
 }
 
 /* ================= render ================= */
+const TIPS = {
+  not: "<b>Ve con calma:</b> abre cada perfil y deja de seguir a mano, sin superar unos <b>50–60 al día</b> en tandas pequeñas. Así Instagram lo ve como actividad normal y tu cuenta queda a salvo.",
+  pend: "Son <b>solicitudes que enviaste y nunca aceptaron</b> (cuentas privadas). Cancelarlas también mejora tu perfil: entra, toca «Solicitado» y listo.",
+};
 function render(){
   const has = !!state;
   viewStart.hidden = has;
@@ -462,13 +611,31 @@ function render(){
   $("stNot").textContent = d.not.length.toLocaleString("es");
   $("cNot").textContent = d.not.length;
   $("cFans").textContent = d.fans.length;
+  $("cPend").textContent = d.pend.length;
   $("cProt").textContent = d.prot.length;
+
+  // salud: % de los que sigues que te corresponde
+  const pct = d.nFollowing ? Math.round(d.mutual / d.nFollowing * 100) : 0;
+  $("healthPct").textContent = pct + " %";
+  $("healthBar").style.width = pct + "%";
+  $("healthSub").textContent = pct >= 80
+    ? "¡Genial! Casi todos a los que sigues te corresponden."
+    : pct >= 50
+    ? "De cada 10 cuentas que sigues, te devuelven el follow " + Math.round(pct / 10) + ". Limpiar las que no te siguen mejora tu ratio y tu imagen."
+    : "Te sigue menos de la mitad de la gente que sigues. Una buena limpieza hará que tu perfil luzca mucho mejor.";
+
+  const queue = focusQueue(d);
+  $("btnFocus").hidden = !queue.length;
+  $("focusSub").textContent = queue.length
+    ? queue.length + " cuentas pendientes · una a una, sin líos" : "";
 
   document.querySelectorAll(".tabs [role=tab]").forEach(b =>
     b.setAttribute("aria-selected", String(b.dataset.tab === tab)));
-  $("paceTip").hidden = tab !== "not";
+  const tipHtml = TIPS[tab];
+  $("paceTip").hidden = !tipHtml;
+  if (tipHtml) $("tipText").innerHTML = tipHtml;
 
-  let rows = tab === "not" ? d.not : tab === "fans" ? d.fans : d.prot;
+  let rows = tab === "not" ? d.not : tab === "fans" ? d.fans : tab === "pend" ? d.pend : d.prot;
 
   const q = $("q").value.trim().toLowerCase();
   if (q) rows = rows.filter(([u]) => u.includes(q));
@@ -477,7 +644,7 @@ function render(){
   rows = rows.slice();
   if (mode === "az") rows.sort((a, b) => a[0].localeCompare(b[0]));
   else rows.sort((a, b) => (mode === "old" ? a[1] - b[1] : b[1] - a[1]));
-  if (tab === "not") rows.sort((a, b) => (state.done[a[0]] ? 1 : 0) - (state.done[b[0]] ? 1 : 0));
+  if (tab === "not" || tab === "pend") rows.sort((a, b) => (state.done[a[0]] ? 1 : 0) - (state.done[b[0]] ? 1 : 0));
 
   const list = $("list");
   list.innerHTML = "";
@@ -493,6 +660,7 @@ function render(){
       ? `<div class="big">🔍</div>No hay resultados para «${q.replace(/[<>&]/g,"")}»`
       : tab === "not" ? `<div class="big">🎉</div>¡Todo limpio! Todas las cuentas que sigues te siguen de vuelta.`
       : tab === "fans" ? `<div class="big">🤝</div>No tienes fans pendientes: sigues a todos tus seguidores.`
+      : tab === "pend" ? `<div class="big">✅</div>No tienes solicitudes pendientes sin aceptar.<br><span style="font-size:12.5px">(Este dato viene en el ZIP: si no aparece, tu exportación no lo incluía.)</span>`
       : `<div class="big">🛡️</div>Aún no has protegido ninguna cuenta.<br>Protege a famosos, marcas o amigos que no quieres dejar de seguir.`;
   }
 
@@ -502,31 +670,37 @@ function render(){
     " · " + Object.keys(state.done).length + " marcados como hechos";
 }
 
+function avatarEl(u, cls){
+  const ring = document.createElement("span");
+  ring.className = "ring";
+  const av = document.createElement("span");
+  av.className = "avatar" + (cls ? " " + cls : "");
+  av.style.background = `hsl(${hue(u)} 55% 45%)`;
+  av.textContent = u[0];
+  ring.appendChild(av);
+  return ring;
+}
+
 function rowEl(u, ts){
   const li = document.createElement("li");
   li.className = "row" + (state.done[u] ? " done" : "");
 
-  const av = document.createElement("span");
-  av.className = "avatar";
-  av.style.background = `hsl(${hue(u)} 55% 45%)`;
-  av.textContent = u[0];
-
-  const who = document.createElement("div");
+  const who = document.createElement("a");
   who.className = "who";
+  who.href = "https://www.instagram.com/" + encodeURIComponent(u) + "/";
+  who.target = "_blank"; who.rel = "noopener";
   const uu = document.createElement("span"); uu.className = "u"; uu.textContent = "@" + u;
   const dd = document.createElement("span"); dd.className = "d";
-  dd.textContent = tab === "fans" ? "Te sigue y tú no" : (ts ? "Le sigues desde " + fmtDate.format(ts) : "Le sigues");
+  dd.innerHTML = '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M20 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h5"/></svg>';
+  const lbl = document.createElement("span");
+  lbl.textContent = tab === "fans" ? "Te sigue y tú no · toca para ver"
+    : tab === "pend" ? (ts ? "Solicitud de " + fmtDate.format(ts) + " · toca para cancelar" : "Solicitud sin aceptar · toca para cancelar")
+    : (ts ? "Desde " + fmtDate.format(ts) + " · toca para abrir" : "Toca para abrir");
+  dd.appendChild(lbl);
   who.append(uu, dd);
 
   const act = document.createElement("div");
   act.className = "act";
-
-  const open = document.createElement("a");
-  open.className = "open";
-  open.href = "https://www.instagram.com/" + encodeURIComponent(u) + "/";
-  open.target = "_blank"; open.rel = "noopener";
-  open.setAttribute("aria-label", "Abrir @" + u + " en Instagram");
-  open.innerHTML = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M20 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h5"/></svg>';
 
   const prot = document.createElement("button");
   prot.className = state.prot[u] ? "on-prot" : "";
@@ -538,13 +712,67 @@ function rowEl(u, ts){
   done.className = state.done[u] ? "on-done" : "";
   done.setAttribute("aria-label", "Marcar @" + u + " como hecho");
   done.innerHTML = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg>';
-  done.onclick = () => { state.done[u] ? delete state.done[u] : state.done[u] = 1; save(); render(); };
+  done.onclick = () => { state.done[u] ? delete state.done[u] : markDone(u); save(); render(); };
 
-  if (tab === "fans") act.append(open);
-  else act.append(open, prot, done);
-  li.append(av, who, act);
+  if (tab === "fans") { /* solo abrir */ }
+  else if (tab === "prot") act.append(prot);
+  else act.append(prot, done);
+  li.append(avatarEl(u), who, act);
   return li;
 }
+
+/* ================= modo limpieza ================= */
+const focusEl = $("focus");
+let fQueue = [], fIdx = 0;
+
+function openFocus(){
+  fQueue = focusQueue(derive());
+  fIdx = 0;
+  focusEl.classList.add("open");
+  focusEl.classList.remove("confirm");
+  paintFocus();
+}
+function closeFocus(){
+  focusEl.classList.remove("open", "confirm");
+  render();
+}
+function paintFocus(){
+  const total = fQueue.length;
+  const doneN = doneToday();
+  $("fDailyTxt").textContent = doneN + "/" + DAILY_LIMIT;
+  $("fDaily").style.setProperty("--p", Math.min(100, doneN / DAILY_LIMIT * 100));
+  focusEl.classList.toggle("limit", doneN >= DAILY_LIMIT);
+
+  const finished = fIdx >= total;
+  $("fCard").hidden = finished;
+  $("fDoneAll").hidden = !finished;
+  $("fActions").style.visibility = finished ? "hidden" : "visible";
+  $("fCount").textContent = Math.min(fIdx + 1, total) + " / " + total;
+  $("fBar").style.width = (total ? Math.min(fIdx, total) / total * 100 : 100) + "%";
+  if (finished) return;
+
+  const [u, ts] = fQueue[fIdx];
+  const av = $("fAvatar");
+  av.style.background = `hsl(${hue(u)} 55% 45%)`;
+  av.textContent = u[0].toUpperCase();
+  $("fUser").textContent = "@" + u;
+  $("fSince").textContent = ts ? "Le sigues desde " + fmtDate.format(ts) + " y no te sigue" : "No te sigue de vuelta";
+}
+function fNext(){
+  fIdx++;
+  focusEl.classList.remove("confirm");
+  paintFocus();
+}
+$("btnFocus").onclick = openFocus;
+$("fClose").onclick = closeFocus;
+$("fOpen").onclick = () => {
+  const [u] = fQueue[fIdx];
+  window.open("https://www.instagram.com/" + encodeURIComponent(u) + "/", "_blank", "noopener");
+  focusEl.classList.add("confirm");
+};
+$("fYes").onclick = () => { markDone(fQueue[fIdx][0]); fNext(); };
+$("fSkip").onclick = fNext;
+$("fProt").onclick = () => { state.prot[fQueue[fIdx][0]] = 1; save(); fQueue.splice(fIdx, 1); focusEl.classList.remove("confirm"); paintFocus(); };
 
 /* ================= eventos ================= */
 $("btnLoad").onclick = () => $("fileInput").click();
@@ -586,9 +814,10 @@ $("optWipe").onclick = () => {
 $("btnDemo").onclick = () => {
   const names = ["viajes.marta","carlos_fit","la.cocina.de.ana","futbolmadrid_","dj_nocturno","fotografia.luz","mireia.arte","pablo.dev","gatitos_diarios","moda_lowcost","rutasenbici","el_lector_voraz","tattoo.ink.es","planta_lovers","risasymemes","chef.romero","yoga.contigo","viajerosinmaletas","tu_amiga_laura","noticias.rapidas","surfencantabria","madrid.secreto","dulcesdecasa","monta_tu_pc","cine.clasico.es"];
   const now = Date.now(), year = 31536e6;
-  const following = names.map((u, i) => [u, now - ((i * 137) % 48) / 48 * 3 * year]);
+  const following = names.map((u, i) => [u, now - (((i * 137) % 48) / 48 * 3 + .1) * year]);
   const followers = names.filter((_, i) => i % 3 !== 0).concat(["nueva_fan_88","apoyo.local"]);
-  state = { followers, following, done: {}, prot: {}, loadedAt: now, demo: true };
+  const pending = [["influencer_top", now - year], ["modelo.famosa", now - 2 * year], ["futbolista10", now - .5 * year]];
+  state = { followers, following, pending, done: {}, prot: {}, loadedAt: now, demo: true };
   save(); shown = PAGE; render();
 };
 

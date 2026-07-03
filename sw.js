@@ -1,4 +1,4 @@
-const CACHE = "quiennomesigue-v1";
+const CACHE = "quiennomesigue-v2";
 const ASSETS = ["./", "index.html", "manifest.webmanifest", "icons/icon.svg", "icons/icon-maskable.svg"];
 
 self.addEventListener("install", (e) => {
